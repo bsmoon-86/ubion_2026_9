@@ -81,6 +81,30 @@ SELECT * FROM `sales records`;
 # 대륙별 총 이윤의 합계를 확인 
 SELECT `Region`, SUM(`Total Profit`) `Profit`
 FROM `sales records`
-GROUP BY `Region`;  
+GROUP BY `Region`
+ORDER BY `Profit` DESC;
+
+# 아시아 대륙에서 국가별 총 이윤의 합계가 
+# 가장 낮은 5개를 국가를 출력하시오  
+SELECT `Country`, sum(`Total Profit`) `Profit`
+FROM `sales records` 
+WHERE `Region` = 'Asia'
+GROUP BY `Country`
+ORDER BY `Profit`
+LIMIT 5;
+
+# 아시아 대륙에서 국가별 총 이윤의 합계를 구한뒤 
+# 총 이윤 합계의 값이 2000만 이상 국가들을 출력한다. 
+SELECT `Country`, SUM(`Total Profit`) `Profit`
+FROM `sales records`
+WHERE `Region` = 'Asia'
+GROUP BY `Country`
+HAVING `Profit` >= 20000000
+ORDER BY `Profit` DESC;
+
+
+
+
+
 
 
