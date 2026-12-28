@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- title : 웹 브라우져의 탭의 이름 -->
+        <title>Document</title>
+    </head>
+    <body>
+        <!-- 실제 화면에서 나타나는 태그 -->
+        <h1>
+            <!-- h1 : 제목 태그 -->
+            Hello World
+        </h1>
+        <p>
+            <!-- p : 글의 문단 -->
+            이 페이지는 메인 페이지입니다. 
+        </p>
+        <!-- 유저가 입력한 데이터를 다른 주소로 보낸다 form 태그 활용 -->
+        <!-- action 속성 : 데이터를 어디로 보낼것인가?
+            method 속성 : 데이터를 어떤 방식으로 보낼것인가? (get / post) 
+        -->
+        <form action = '/second' method = 'get'>
+            <div>
+                <!-- div : 빈 영역 생성 태그 -->
+                <label>ID</label>
+                <input type="text" name = 'input_id'>
+            </div>
+            <div>
+                <label>PASSWORD</label>
+                <input type="password" name = 'input_pass'>
+            </div>
+            <div>
+                <input type="submit">
+            </div>
+        </form>
+
+        <!-- post 방식으로 데이터를 보낸다. -->
+        <form action = '/signup' method = 'post'>
+            <div>
+                <label>ID</label>
+                <input type="text" name = '_id'>
+            </div>
+            <div>
+                <label>PASSWORD</label>
+                <input type="password" name = '_pass'>
+            </div>
+            <input type="submit">
+        </form>
+    </body>
+</html>
