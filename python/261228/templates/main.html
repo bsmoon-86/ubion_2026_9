@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <!-- 하이퍼링크 생성 : 누르면 어딘가로 이동 -->
+        <!-- a태그를 이용해서 하이퍼링크를 생성 
+         이동하는 위치는 href 속성을 이용 -->
+        <a href = 'https://www.google.com'> 구글로 이동 </a> 
+        <br>
+        <a href = '/'> 로그인 화면으로 이동 </a>
+
+        <h3>리스트 태그</h3>
+        <!-- 순서형, 비순서형 리스트 -->
+        <ol>
+            <!-- li 태그 : 리스트의 항목 -->
+            <li>list1</li>
+            <li>list2</li>
+        </ol>
+        <ul>
+            <li>list3</li>
+            <li>list4</li>
+        </ul>
+
+        <!-- table 태그 : 표를 생성하는 태그 -->
+        <table border = 1>
+            <thead>
+                <!-- 행을 생성하는 태그 tr -->
+                <tr>
+                    <!-- 열을 생성하는 태그 th, td -->
+                    <th>title1</th>
+                    <th>title2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>value1</td>
+                    <td>value2</td>
+                </tr>
+                <tr>
+                    <td>value3</td>
+                    <td>value4</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div>
+            <!-- canvas 태그는 그래프가 실제 그려지는 공간을 미리 설정 -->
+            <canvas id="myChart"></canvas>
+        </div>
+        <!-- chart.js 라는 라이브러리를 import한다. -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+        // const -> 상수형 데이터를 생성
+        // let, var -> 변수형 데이터를 생성
+        // document -> html 문서를 의미
+        // getElementById -> html 문서 내에서 특정 아이디값을 가진 태그를 선택
+        const ctx = document.getElementById('myChart');
+        
+        // new -> Class를 생성 
+        // new Chart( 그래프가 그려진 공간, 어떤 그래프를 그릴것인가, 옵션 )
+        new Chart(ctx, {
+            type: 'line',       //  type : 그래프의 종류
+            data: {
+                // labels -> x축 데이터 값들
+                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                // datasets -> y축에 들어갈 데이터들의 목록 ( 여러개의 데이터셋 가능 )
+                datasets: [{
+                    // label : y축 데이터의 범례
+                    label: '# of Votes',
+                    // data : y축의 데이터
+                    data: [12, 19, 3, 5, 2, 3],
+                    // borderWidth : 그래프 외부 테두리의 두께
+                    borderWidth: 1
+                }]
+            },
+            options: {
+            scales: {
+                y: {
+                beginAtZero: true
+                }
+            }
+            }
+        });
+        </script>
+
+    </body>
+</html>

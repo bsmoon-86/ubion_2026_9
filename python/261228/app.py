@@ -4,6 +4,7 @@ from flask import Flask, render_template, request, redirect
 # render_template : templates 폴더 안에 html문서를 가져오기 위한 기능 
 # request : 유저가 보낸 데이터에 접근하기 위한 변수 
 # redirect : 특정 주소로 이동 시킨다. 
+import pandas as pd 
 
 # Flask라는 클래스를 생성 -> 생성자 함수 호출 
 # Flask의 생성자 함수는 필수 인자 1개( 현재 작업중인 파일의 이름 )
@@ -47,9 +48,39 @@ def second():
     
     # return ('<h1>Hello World</h1>')
 
+# /signup 주소로 post 방식으로 요청이 들어왔을 때
+@app.route('/signup', methods=['post'])
+def signup():
+    # 유저가 보낸 데이터를 확인 
+    # _id = data & _pass = data
+    # post 방식으로 보낸 데이터는 request.form 에 존재 
+    print(request.form)
+    # request.form -> { '_id' : value, '_pass' : value }
+    user_id = request.form['_id']
+    user_pass = request.form['_pass']
+    print(f'유저가 입력한 아이디는 {user_id}, 비밀번호는 {user_pass}')
+    # 로그인 성공 시 새로운 페이지를 보여준다. 
+    # 로그인이 실패하면 로그인 화면으로 돌아간다. 
+    if (user_id == 'test') and (user_pass == '1234'):
+        return render_template('main.html')
+    else:
+        return redirect('/')
+    # return ""  
 
-
-
+# dashboard.html를 보여주기 위한 url을 하나 생성 
+@app.route('/dashboard')
+def dashboard():
+    # 외부의 csv 파일을 로드(AAPL.csv) -> 하위의 30개의 데이터만 추출
+    # Date 컬럼의 데이터를 따로 추출하여 리스트 형태로 변환 
+    # Adj Close 컬럼의 데이터를 따로 추출하여 리스트 형태로 변환
+    # 해당 데이터들을 html과 함께 유저에게 보낸다. 
+    df = pd.read_csv("../csv/aapl.csv") 
+    df = df.tail(30)
+    # Date 컬럼의 데이터만 추출
+    date_list = df['Date'].to_list()
+    # Adj Close 컬럼의 데이터만 추출하여 리스트로 저장
+    close_list = df['Adj Close'].to_list()
+    return render_template('dashboard.html', date = date_list, close = close_list)
 
 
 # run() : 웹 서버를 실행 
