@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ item.title }} - 샘플 금융뉴스</title>
+  <style>
+    body { max-width: 760px; margin: 0 auto; padding: 24px 16px; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #222; line-height: 1.7; }
+    a { color: #1f4e79; }
+    nav { border-bottom: 2px solid #1f4e79; margin-bottom: 24px; padding-bottom: 12px; }
+    nav a { margin-right: 16px; }
+    .category, .writer, .date { color: #666; font-size: 14px; margin-right: 8px; }
+    .content p { margin: 0 0 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <nav>
+    <a href="/">뉴스</a>
+    <a href="/stocks">시세</a>
+  </nav>
+
+  <h1 class="title">{{ item.title }}</h1>
+  <span class="category">{{ item.category }}</span>
+  <span class="writer">{{ item.writer }}</span>
+  <span class="date">{{ item.date }}</span>
+  <hr>
+
+  <!-- 본문: 문단 하나 = p 하나 -->
+  <div class="content">
+    {% for paragraph in item.content %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+
+  <a href="/">목록으로</a>
+
+</body>
+</html>

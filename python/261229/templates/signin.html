@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 유저가 ID, PASSWORD를 입력하는 공간 -->
+     <!-- action -> 어디로 보낼것인가?  (주소)
+          method -> 어떤 방식으로 보낼것인가? (get/post) 
+     -->
+    <form action = "/login" method = "post">
+        <!-- 
+            실제 유저가 입력하는 창 input 태그 
+            name -> 입력한 데이터를 어떤 키값에 담아서 보낼것인가?
+            type -> 입력 창의 종류(text, password, submit)
+        -->
+        <div>
+            <label>ID</label>
+            <input type="text" name = 'input_id'>
+        </div>
+        <div>
+            <label>PASSWORD</label>
+            <input type="password" name = 'input_pass'>
+        </div>
+        <div>
+            <input type="submit" value="로그인">
+        </div>
+        <div>
+            <!-- 회원 가입 페이지로 이동하는 하이퍼 링크 생성 -->
+             <!-- 하이퍼링크는 일반적으로 a태그를 이용
+                    href -> 이동할 주소를 입력 
+             -->
+            <a href="/signup">회원 가입</a>
+        </div>
+    </form>
+</body>
+</html>

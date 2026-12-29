@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- app.py에서 columns데이터와 values 데이터를 활용해서 표를 생성 -->
+    <!-- name 데이터는 상단 영역에 인사말을 하나 생성 -->
+    <h3>
+        <!-- python의 변수 값을 대입 하는 방법 {{name}} -->
+        {{name}}님 안녕하세요!
+    </h3>
+    <!-- 종목의 이름을 입력하는 공간 -->
+    <form action="/main" method = "get">
+        <div>
+            <input type="text" name = 'name' value="{{name}}">
+        </div>
+        <label>corp_name</label>
+        <input type="text" name = 'corp_name'>
+        <input type="submit" value="검색">
+    </form>
+
+    <!-- 표를 생성 -->
+    <table>
+        <thead>
+            <!-- 각 컬럼들의 제목을 들어오는 영역 -->
+            <!-- columns ['Date', 'Open', ...] -->
+            <tr>
+                {% for col in columns %}
+                    <th>{{col}}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            <!-- value 값들이 들어오는 공간 -->
+            {% for row in values %}
+                <tr>
+                    {% for value in row %}
+                        <td>
+                            {{value}}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
